@@ -1,0 +1,224 @@
+table 'Calendar Lookup'
+	lineageTag: 48e4893c-cb34-460e-a927-f01f8590b345
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: bb5ad45f-54be-44e7-977a-e03b1bd5b4f6
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: c7c4bdb9-bc82-4a2a-9d80-2d26f95e941f
+			defaultHierarchy: LocalDateTable_bcf04f43-36da-46a8-90b5-836ab9908fc7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day name'
+		dataType: string
+		lineageTag: 8f948862-3efe-49df-83dd-c7f9000bf23f
+		summarizeBy: none
+		sourceColumn: Day name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of week'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e232c7b8-06f7-4bd6-9560-9cbd3b8b838e
+		summarizeBy: none
+		sourceColumn: Start of week
+
+		variation Variation
+			isDefault
+			relationship: c1e3ca86-ca5b-4bf1-9be5-04149cae0c04
+			defaultHierarchy: LocalDateTable_d1743036-1a44-4b28-9e02-86404a0dddda.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of month'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 9f4085c9-dcc3-472f-93ae-5c04711a75b2
+		summarizeBy: none
+		sourceColumn: Start of month
+
+		variation Variation
+			isDefault
+			relationship: b94956b3-91e1-408f-9963-a6ea3cad6622
+			defaultHierarchy: LocalDateTable_75b0e7d3-10f7-4ba8-948f-9808414462cc.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of quarter'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 2b62eade-14c4-437f-bd3d-6a12eef3557f
+		summarizeBy: none
+		sourceColumn: Start of quarter
+
+		variation Variation
+			isDefault
+			relationship: a4a161de-9325-4aec-9864-84b231efb17a
+			defaultHierarchy: LocalDateTable_d4688c6c-d998-410d-b28a-f48df40e84f0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month name'
+		dataType: string
+		lineageTag: 36eb2759-2fe7-4e0d-b0a6-16d8f36597a4
+		summarizeBy: none
+		sourceColumn: Month name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: bf46c230-3b97-4b80-bc64-258b413bcfde
+		summarizeBy: sum
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Start of year'
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 46d47535-a779-4989-a4a8-d2fecbf05b30
+		summarizeBy: none
+		sourceColumn: Start of year
+
+		variation Variation
+			isDefault
+			relationship: 3569a74c-126f-4e9f-a4df-476e04757159
+			defaultHierarchy: LocalDateTable_6303ee40-c87a-4723-927f-cf3b7b540c71.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f48976e-8cd4-4c55-9501-67db5d37ba46
+		summarizeBy: sum
+		sourceColumn: Year
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number (DAX)' = ```
+			
+			 SWITCH(
+			    'Calendar Lookup'[Month name],
+			    "January","1",
+			    "Febuary","2",
+			    "March","3",
+			    "April","4",
+			    "May","5",
+			    "June","6",
+			    "July","7",
+			    "August","8",
+			    "September","9",
+			    "October","10",
+			    "November","11",
+			    "Dececmber","12",
+			    "Other"
+			 )
+			
+			
+			```
+		lineageTag: f1a013f9-3f83-479b-8a54-c422eb96a708
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Short' =
+			
+			UPPER(LEFT(
+			    'Calendar Lookup'[Month name],
+			    3
+			))
+		lineageTag: 6ed7b760-0fcc-4576-94cf-39cab59b6974
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeek =
+			
+			WEEKDAY(
+			    'Calendar Lookup'[Date],
+			    2
+			)
+		formatString: 0
+		lineageTag: 1cd6d716-af56-4dfe-9041-dc9aca0d6ea5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekend =
+			
+			IF('Calendar Lookup'[DayOfWeek] IN {6,7},
+			    "Weekend",
+			    "Weekday"
+			)
+		lineageTag: 045865a5-19d7-4da4-a4a3-dd0a832810c9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Date Hierarchy'
+		lineageTag: 0badef5a-c52b-42a0-bb37-8599178bbdb4
+
+		level 'Start of year'
+			lineageTag: 89c94288-bf82-4207-ad7b-4393586c8cb5
+			column: 'Start of year'
+
+		level 'Start of month'
+			lineageTag: 9b3446d9-2217-4530-8a3b-6d0b9191aa2d
+			column: 'Start of month'
+
+		level 'Start of week'
+			lineageTag: fcecbcf3-cfb3-4868-8044-627ac43689f8
+			column: 'Start of week'
+
+		level Date
+			lineageTag: 140f2887-4851-4f54-8b95-aa0434ee6d08
+			column: Date
+
+	partition 'Calendar Lookup' = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\AdventureWorks Calendar Lookup.csv"), [Delimiter = ",", Columns = 1, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}}),
+				  #"Inserted day name" = Table.AddColumn(#"Changed column type", "Day name", each Date.DayOfWeekName([Date]), type nullable text),
+				  #"Inserted start of week" = Table.AddColumn(#"Inserted day name", "Start of week", each Date.StartOfWeek([Date],Day.Monday), type nullable date),
+				  #"Inserted start of month" = Table.AddColumn(#"Inserted start of week", "Start of month", each Date.StartOfMonth([Date]), type nullable date),
+				  #"Inserted start of quarter" = Table.AddColumn(#"Inserted start of month", "Start of quarter", each Date.StartOfQuarter([Date]), type nullable date),
+				  #"Inserted month name" = Table.AddColumn(#"Inserted start of quarter", "Month name", each Date.MonthName([Date]), type nullable text),
+				  #"Inserted parsed date" = Table.AddColumn(#"Inserted month name", "Parse", each Date.From(DateTimeZone.From([Month name])), type nullable date),
+				  #"Removed columns" = Table.RemoveColumns(#"Inserted parsed date", {"Parse"}),
+				  #"Inserted month" = Table.AddColumn(#"Removed columns", "Month", each Date.Month([Date]), type nullable number),
+				  #"Renamed columns" = Table.RenameColumns(#"Inserted month", {{"Month", "Month Number"}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Renamed columns", {{"Month Number", Int64.Type}}),
+				  #"Inserted start of year" = Table.AddColumn(#"Changed column type 1", "Start of year", each Date.StartOfYear([Date]), type nullable date),
+				  #"Inserted year" = Table.AddColumn(#"Inserted start of year", "Year", each Date.Year([Date]), type nullable number),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Inserted year", {{"Year", Int64.Type}})
+				in
+				  #"Changed column type 2"
+
+	annotation PBI_ResultType = Table
+

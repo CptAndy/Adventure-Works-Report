@@ -1,0 +1,47 @@
+expression Parameter =
+		let
+		  Parameter = #"Sample file" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type binary, BinaryIdentifier = #"Sample file"]
+		in
+		  Parameter
+	lineageTag: 2c91dcae-a973-4ce9-865d-d59fd521592d
+	queryGroup: 'Transform file from Sales Data\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Sample file' =
+		let
+		  Source = Folder.Files("C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\Sales Data"),
+		  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		  Navigation = #"Filtered hidden files"{[#"Folder Path" = "C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\Sales Data\", Name = "AdventureWorks Sales Data 2021.csv"]}[Content]
+		in
+		  Navigation
+	lineageTag: 7fef7a3b-9b9c-49a0-a546-6d3cda6bb107
+	queryGroup: 'Transform file from Sales Data\Helper queries'
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample file' =
+		let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: d9086311-e543-4eea-b001-f881c88828c1
+	queryGroup: 'Transform file from Sales Data'
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform file' =
+		let
+		    Source = (Parameter as binary) => let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 8, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+		in
+		    Source
+	lineageTag: b7ebfb20-d431-4167-bdd3-314eaeaf115f
+	queryGroup: 'Transform file from Sales Data\Helper queries'
+
+	annotation PBI_ResultType = Function
+

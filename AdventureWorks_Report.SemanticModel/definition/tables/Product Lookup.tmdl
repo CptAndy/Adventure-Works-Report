@@ -1,0 +1,153 @@
+table 'Product Lookup'
+	lineageTag: 048817c1-760c-40ae-92da-2f29501b0d4b
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 54833072-31e0-4fed-8218-96397ad85d7f
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f708ba8-7dcc-4ad6-a47c-55cdd4048274
+		summarizeBy: none
+		sourceColumn: ProductSubcategoryKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSKU
+		dataType: string
+		lineageTag: 9a03c3e6-1dd8-40d2-b7b0-fdb97759c835
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 4b4d02de-7738-450c-9f16-cccd4cc1c652
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: db8c5b01-e7aa-490e-8f7c-23d9d5e1c7ff
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductDescription
+		dataType: string
+		lineageTag: 8b75c323-c363-4fa2-8174-34905fae1559
+		summarizeBy: none
+		sourceColumn: ProductDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductColor
+		dataType: string
+		lineageTag: e2dcce07-b75e-4cb8-b82f-067b46a5a93b
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductStyle
+		dataType: string
+		lineageTag: a4708fd4-3503-469b-b4a4-7aced62ceb27
+		summarizeBy: none
+		sourceColumn: ProductStyle
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a5224ce8-7906-4a5d-a2b2-a304ae67a0a3
+		summarizeBy: sum
+		sourceColumn: ProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column ProductPrice
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c633b7a3-0775-4a7d-a0c7-766b23ba4eed
+		summarizeBy: sum
+		sourceColumn: ProductPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Sku Type'
+		dataType: string
+		lineageTag: a3488d8a-fd9f-4e1c-b6cf-38db6b8a402b
+		summarizeBy: none
+		sourceColumn: Sku Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPrice
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: fa760cfd-0f0a-4329-a115-a1b605f711c7
+		summarizeBy: sum
+		sourceColumn: DiscountPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column PricePoint =
+			
+			SWITCH(
+			    TRUE(),
+			    'Product Lookup'[ProductPrice] > 500, "High",
+			    'Product Lookup'[ProductPrice] > 100, "Mid-Range",
+			    "low")
+		lineageTag: 0cb5898e-d3df-46de-9e2f-c644a6224c6e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'SKU Category' =
+			
+			LEFT('Product Lookup'[ProductSKU],SEARCH("-",   'Product Lookup'[ProductSKU])
+			    -1
+			)
+		lineageTag: 5025693f-84ec-4d9f-a4cf-bbe872cc7543
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Product Lookup' = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\AdventureWorks Product Lookup.csv"), [Delimiter = ",", Columns = 11, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed to currency" = Table.TransformColumnTypes(#"Promoted headers", {{"ProductCost", Currency.Type}, {"ProductPrice", Currency.Type}, {"ProductKey", Int64.Type}, {"ProductSubcategoryKey", Int64.Type}, {"ProductSKU", type text}, {"ProductName", type text}, {"ModelName", type text}, {"ProductDescription", type text}, {"ProductColor", type text}, {"ProductSize", type text}, {"ProductStyle", type text}}),
+				  #"Removed product size" = Table.RemoveColumns(#"Changed to currency", {"ProductSize"}),
+				  #"Replaced value" = Table.ReplaceValue(#"Removed product size", "0", "NA", Replacer.ReplaceText, {"ProductStyle"}),
+				  #"Inserted text before delimiter" = Table.AddColumn(#"Replaced value", "Text before delimiter", each Text.BeforeDelimiter([ProductSKU], "-", 1), type text),
+				  #"Renamed columns 1" = Table.RenameColumns(#"Inserted text before delimiter", {{"Text before delimiter", "Sku Type"}}),
+				  #"Inserted multiplication" = Table.AddColumn(#"Renamed columns 1", "Multiplication", each [ProductPrice] * 0.9, Currency.Type),
+				  #"Renamed columns" = Table.RenameColumns(#"Inserted multiplication", {{"Multiplication", "DiscountPrice"}})
+				in
+				  #"Renamed columns"
+
+	annotation PBI_ResultType = Table
+

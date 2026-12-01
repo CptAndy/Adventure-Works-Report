@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "Fluent2-CY26SU10",
+      "reportVersionAtImport": {
+        "visual": "2.14.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "Fluent2-CY26SU10",
+          "path": "BaseThemes/Fluent2-CY26SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "AdventureWorks_Logo5200928720225384.png",
+          "path": "AdventureWorks_Logo5200928720225384.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Icon_Blue09358363936311198.png",
+          "path": "Customer_Icon_Blue09358363936311198.png",
+          "type": "Image"
+        },
+        {
+          "name": "Customer_Icon3742652559763494.png",
+          "path": "Customer_Icon3742652559763494.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dashboard_Icon_Blue6314427665522298.png",
+          "path": "Dashboard_Icon_Blue6314427665522298.png",
+          "type": "Image"
+        },
+        {
+          "name": "Dashboard_Icon028120881332790115.png",
+          "path": "Dashboard_Icon028120881332790115.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon_Blue013062523047426389.png",
+          "path": "Filter_Icon_Blue013062523047426389.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon_Blue6952333944727149.png",
+          "path": "Filter_Icon_Blue6952333944727149.png",
+          "type": "Image"
+        },
+        {
+          "name": "Filter_Icon24774561133954542.png",
+          "path": "Filter_Icon24774561133954542.png",
+          "type": "Image"
+        },
+        {
+          "name": "Map_Icon_Blue28169284360748803.png",
+          "path": "Map_Icon_Blue28169284360748803.png",
+          "type": "Image"
+        },
+        {
+          "name": "Map_Icon9066438877483862.png",
+          "path": "Map_Icon9066438877483862.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Icon_Blue016174521787236218.png",
+          "path": "Product_Icon_Blue016174521787236218.png",
+          "type": "Image"
+        },
+        {
+          "name": "Product_Icon9609970558528554.png",
+          "path": "Product_Icon9609970558528554.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}

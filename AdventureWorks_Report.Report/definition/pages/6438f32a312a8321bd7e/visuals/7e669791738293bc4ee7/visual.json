@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7e669791738293bc4ee7",
+  "position": {
+    "x": 0,
+    "y": 880,
+    "z": 2001,
+    "height": 160,
+    "width": 46.111111111111107,
+    "tabOrder": 4001
+  },
+  "visualGroup": {
+    "displayName": "Navi Buttons",
+    "groupMode": "ScaleMode"
+  }
+}

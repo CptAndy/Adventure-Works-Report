@@ -1,0 +1,241 @@
+table 'Customer Lookup'
+	lineageTag: 71e7251e-85c6-44ee-8457-629a79738f6a
+
+	measure 'Full Name (Customer Detail)' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Customer Lookup'[CustomerKey]
+			    ),
+			    MAX(
+			        'Customer Lookup'[FullName]
+			    ),
+			    "Multiple Customers"
+			)
+		lineageTag: 0db539fc-fcef-4245-a033-acbdbc68146a
+
+	column CustomerKey
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 5fb28c28-541b-4b81-9dbe-1f09b6302725
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prefix
+		dataType: string
+		lineageTag: 2ec036c3-ca68-4191-8d91-d5ede300d787
+		summarizeBy: none
+		sourceColumn: Prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstName
+		dataType: string
+		lineageTag: 535ea0ac-db98-4099-87f4-dcfa112a4aa4
+		summarizeBy: none
+		sourceColumn: FirstName
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastName
+		dataType: string
+		lineageTag: 6d529d7f-5dae-4179-b17e-418a5f10a23a
+		summarizeBy: none
+		sourceColumn: LastName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d50fc1e3-2fe8-477c-89ba-7475cf3b83ec
+		summarizeBy: none
+		sourceColumn: BirthDate
+
+		variation Variation
+			isDefault
+			relationship: 66b9aa0e-7379-4448-8ff3-0731afc2b1a9
+			defaultHierarchy: LocalDateTable_19439daa-7b91-4f85-8015-8a7a431eba60.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 82af8bea-420a-45f5-8d14-eac69572ec5b
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: faf0ef62-dea8-45f1-ba89-694c37931a03
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmailAddress
+		dataType: string
+		lineageTag: 90c9125b-59a6-4378-aa81-e51cba909790
+		summarizeBy: none
+		sourceColumn: EmailAddress
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualIncome
+		dataType: int64
+		formatString: 0
+		lineageTag: 245ecbbf-8504-457e-9682-40ea8f0dba58
+		summarizeBy: sum
+		sourceColumn: AnnualIncome
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalChildren
+		dataType: int64
+		formatString: 0
+		lineageTag: 84c9bca3-2b12-40f9-b44c-109073663412
+		summarizeBy: sum
+		sourceColumn: TotalChildren
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: string
+		lineageTag: 6d293079-72b6-409c-845d-2de3c60ee0f7
+		summarizeBy: none
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Occupation
+		dataType: string
+		lineageTag: 399da0c1-e737-484a-93b9-34eb1325e729
+		summarizeBy: none
+		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeOwner
+		dataType: string
+		lineageTag: ffaeb016-f43e-42bd-9b1e-1be23d6fc061
+		summarizeBy: none
+		sourceColumn: HomeOwner
+
+		annotation SummarizationSetBy = Automatic
+
+	column FullName
+		dataType: string
+		lineageTag: 1e942a85-24ab-48ab-840c-b3c03887135d
+		summarizeBy: none
+		sourceColumn: FullName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DomainName
+		dataType: string
+		lineageTag: 1953c122-0ab5-4825-8497-88c467564962
+		summarizeBy: none
+		sourceColumn: DomainName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Parent =
+			
+			IF(
+			    'Customer Lookup'[TotalChildren] > 0,
+			    "Yes",
+			    "No"
+			)
+		lineageTag: e586fa88-db73-451c-aa6a-7041bfb88ecc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerPriority =
+			
+			IF(
+			    'Customer Lookup'[AnnualIncome] > 100000 &&
+			     'Customer Lookup'[Parent] = "Yes",
+			     "Priority",
+			     "Standard"
+			)
+		lineageTag: e75f375b-6507-4071-b0b9-556cf31c625f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncomeLevel =
+			
+			SWITCH(
+			    TRUE(),
+			    'Customer Lookup'[AnnualIncome] >= 150000, "Very High",
+			    'Customer Lookup'[AnnualIncome] >= 100000, "High",
+			    'Customer Lookup'[AnnualIncome] >= 50000, "Average",
+			    "Low"
+			)
+		lineageTag: e076bf7f-e44e-49ca-8d2b-76c274cba404
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationCategory = ```
+			
+			SWITCH('Customer Lookup'[EducationLevel],
+			    "High School", "High School",
+			    "Partial High School","High School",
+			    "Bachelors", "Undergrad",
+			    "Partial College", "Undergrad",
+			    "Graduate Degree", "Graduate"
+			)
+			
+			```
+		lineageTag: f435f49b-5d5d-4569-81f6-f97918d33330
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Full Name (CC)' =
+			
+			'Customer Lookup'[Prefix] & " " & 'Customer Lookup'[FirstName] & " " & 'Customer Lookup'[LastName]
+		lineageTag: e7eab424-1f51-4837-8102-7d7da97a1845
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column BirthYear =
+			
+			YEAR('Customer Lookup'[BirthDate])
+		formatString: 0
+		lineageTag: 742528af-5176-4e17-8239-13f5b2642927
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Customer Lookup' = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\AdventureWorks Customer Lookup.csv"), [Delimiter = ",", Columns = 13, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"CustomerKey", Int64.Type}, {"Prefix", type text}, {"FirstName", type text}, {"LastName", type text}, {"BirthDate", type date}, {"MaritalStatus", type text}, {"Gender", type text}, {"EmailAddress", type text}, {"AnnualIncome", Int64.Type}, {"TotalChildren", Int64.Type}, {"EducationLevel", type text}, {"Occupation", type text}, {"HomeOwner", type text}}),
+				  #"Removed errors" = Table.RemoveRowsWithErrors(#"Changed column type", {"CustomerKey"}),
+				  #"Filtered rows" = Table.SelectRows(#"Removed errors", each [CustomerKey] <> null and [CustomerKey] <> ""),
+				  #"Capitalized each word" = Table.TransformColumns(#"Filtered rows", {{"Prefix", each Text.Proper(_), type nullable text}}),
+				  #"Capitalized each word 1" = Table.TransformColumns(#"Capitalized each word", {{"FirstName", each Text.Proper(_), type nullable text}, {"LastName", each Text.Proper(_), type nullable text}}),
+				  #"Creation Full Name column" = Table.AddColumn(#"Capitalized each word 1", "FullName", each Text.Combine({[Prefix], [FirstName], [LastName]}, " "), type text),
+				  #"Domain Creation" = Table.AddColumn(#"Creation Full Name column", "Text between delimiters", each Text.BetweenDelimiters([EmailAddress], "@", ".com", 0, 0), type text),
+				  #"Renamed columns" = Table.RenameColumns(#"Domain Creation", {{"Text between delimiters", "DomainName"}}),
+				  #"Replaced dash" = Table.ReplaceValue(#"Renamed columns", "-", " ", Replacer.ReplaceText, {"DomainName"}),
+				  #"Capitalized each word 2" = Table.TransformColumns(#"Replaced dash", {{"DomainName", each Text.Proper(_), type nullable text}})
+				in
+				  #"Capitalized each word 2"
+
+	annotation PBI_ResultType = Table
+

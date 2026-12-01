@@ -1,0 +1,66 @@
+table 'Territory Lookup'
+	lineageTag: d1ab3530-3120-4079-98bd-3bb186f810ef
+
+	column SalesTerritoryKey
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: e14239e2-f235-40ce-89a6-6ae7e276db0d
+		summarizeBy: none
+		sourceColumn: SalesTerritoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 4b60e4e6-8610-485d-8bc9-c82768b0e611
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 1d91a92f-edfc-43f6-a2cf-088503ffe53f
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: 7a4e5eb3-f7a3-4c5b-8fe3-6ea2186cfa81
+		dataCategory: Continent
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy 'Territory Hierarchy'
+		lineageTag: 1fc3c42c-6d85-4d62-b641-9b31a2337dcb
+
+		level Continent
+			lineageTag: 1c3050b0-80a3-4acc-ad0f-3340d748f8c2
+			column: Continent
+
+		level Country
+			lineageTag: 5f61799f-ba12-4d9f-b927-0b7923ecd8e8
+			column: Country
+
+		level Region
+			lineageTag: f70a5e20-60ce-4ec4-bcb2-a79a57c83eb6
+			column: Region
+
+	partition 'Territory Lookup' = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\CptAndyz\Documents\PowerBI\BAHCourse\AdventureWorks Raw Data\AdventureWorks Territory Lookup.csv"), [Delimiter = ",", Columns = 4, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"SalesTerritoryKey", Int64.Type}, {"Region", type text}, {"Country", type text}, {"Continent", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,83 @@
+table 'Rolling Calendar'
+	lineageTag: f2f02060-5594-4cba-8ea7-4f177ef90767
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 38d5bfec-b11c-4571-a68f-d7ce80018899
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 5e365969-1da9-42a1-a33f-e21493f2301a
+			defaultHierarchy: LocalDateTable_2086e7f5-7806-46ce-84fe-fd2015ef24b7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: double
+		lineageTag: e7efabf2-656b-401c-a8f2-3636f83ba24a
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Start of quarter'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 95ec11e3-55e3-4ca4-81db-91da6b39b54d
+		summarizeBy: none
+		sourceColumn: Start of quarter
+
+		variation Variation
+			isDefault
+			relationship: 966e1eb4-f689-4ea8-9d11-375e4fc43359
+			defaultHierarchy: LocalDateTable_43122e51-0bc0-4000-9f8a-0df312ee83c0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Start of month'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 83547b6e-e567-4795-bb84-8ff481a26791
+		summarizeBy: none
+		sourceColumn: Start of month
+
+		variation Variation
+			isDefault
+			relationship: e07d729a-c0f9-4f0e-b583-fb99475d9154
+			defaultHierarchy: LocalDateTable_4d0e1fc3-45da-4aa2-bd04-39e0c5a8699a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Rolling Calendar' = m
+		mode: import
+		source =
+				let
+				  Source = #date(2023,1,1),
+				  Custom = List.Dates(
+				    Source,
+				    Number.From(DateTime.LocalNow()) - Number.From(Source),
+				    #duration(1,0,0,0)
+				),
+				  #"Converted to table" = Table.FromList(Custom, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+				  #"Renamed columns" = Table.RenameColumns(#"Converted to table", {{"Column1", "Date"}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Renamed columns", {{"Date", type date}}),
+				  #"Inserted year" = Table.AddColumn(#"Changed column type", "Year", each Date.Year([Date]), type nullable number),
+				  #"Inserted start of quarter" = Table.AddColumn(#"Inserted year", "Start of quarter", each Date.StartOfQuarter([Date]), type nullable date),
+				  #"Inserted start of month" = Table.AddColumn(#"Inserted start of quarter", "Start of month", each Date.StartOfMonth([Date]), type nullable date)
+				
+				in
+				  #"Inserted start of month"
+
+	annotation PBI_ResultType = Table
+

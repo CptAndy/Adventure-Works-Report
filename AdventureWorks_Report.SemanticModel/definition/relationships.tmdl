@@ -1,0 +1,86 @@
+relationship 66b9aa0e-7379-4448-8ff3-0731afc2b1a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Customer Lookup'.BirthDate
+	toColumn: LocalDateTable_19439daa-7b91-4f85-8015-8a7a431eba60.Date
+
+relationship c7c4bdb9-bc82-4a2a-9d80-2d26f95e941f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Lookup'.Date
+	toColumn: LocalDateTable_bcf04f43-36da-46a8-90b5-836ab9908fc7.Date
+
+relationship c1e3ca86-ca5b-4bf1-9be5-04149cae0c04
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Lookup'.'Start of week'
+	toColumn: LocalDateTable_d1743036-1a44-4b28-9e02-86404a0dddda.Date
+
+relationship b94956b3-91e1-408f-9963-a6ea3cad6622
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Lookup'.'Start of month'
+	toColumn: LocalDateTable_75b0e7d3-10f7-4ba8-948f-9808414462cc.Date
+
+relationship a4a161de-9325-4aec-9864-84b231efb17a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Lookup'.'Start of quarter'
+	toColumn: LocalDateTable_d4688c6c-d998-410d-b28a-f48df40e84f0.Date
+
+relationship 5e365969-1da9-42a1-a33f-e21493f2301a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rolling Calendar'.Date
+	toColumn: LocalDateTable_2086e7f5-7806-46ce-84fe-fd2015ef24b7.Date
+
+relationship 966e1eb4-f689-4ea8-9d11-375e4fc43359
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rolling Calendar'.'Start of quarter'
+	toColumn: LocalDateTable_43122e51-0bc0-4000-9f8a-0df312ee83c0.Date
+
+relationship e07d729a-c0f9-4f0e-b583-fb99475d9154
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Rolling Calendar'.'Start of month'
+	toColumn: LocalDateTable_4d0e1fc3-45da-4aa2-bd04-39e0c5a8699a.Date
+
+relationship 3569a74c-126f-4e9f-a4df-476e04757159
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Lookup'.'Start of year'
+	toColumn: LocalDateTable_6303ee40-c87a-4723-927f-cf3b7b540c71.Date
+
+relationship bb01b2dc-a26e-4ff1-ba44-b43a9307bc1e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales Data'.StockDate
+	toColumn: LocalDateTable_e5267ff5-4df0-46d3-8dff-335cc43fd721.Date
+
+relationship 3d2c38f9-4410-1eef-076b-660e586b0a7b
+	fromColumn: 'Sales Data'.TerritoryKey
+	toColumn: 'Territory Lookup'.SalesTerritoryKey
+
+relationship d04ed932-9e13-6c39-e544-2141fd8e69bf
+	fromColumn: 'Sales Data'.CustomerKey
+	toColumn: 'Customer Lookup'.CustomerKey
+
+relationship 760b1047-e7fd-7454-ca52-2417492d3433
+	fromColumn: 'Sales Data'.OrderDate
+	toColumn: 'Calendar Lookup'.Date
+
+relationship 35f4f106-db01-bfd6-4491-733cfa7681ce
+	fromColumn: 'Sales Data'.ProductKey
+	toColumn: 'Product Lookup'.ProductKey
+
+relationship d337846c-e86c-4d1e-da4a-c9f03b509ce8
+	fromColumn: 'Product Subcategories Lookup'.ProductCategoryKey
+	toColumn: 'Product Categories Lookup'.ProductCategoryKey
+
+relationship b4334f5a-27ac-9247-9d1b-442682f879f7
+	fromColumn: 'Product Lookup'.ProductSubcategoryKey
+	toColumn: 'Product Subcategories Lookup'.ProductSubcategoryKey
+
+relationship AutoDetected_ac0008b3-da40-4a75-be60-3f4df3a25612
+	fromColumn: 'Returns Data'.ProductKey
+	toColumn: 'Product Lookup'.ProductKey
+
+relationship d2ee9289-6bed-6665-26b2-c57602ff8c06
+	fromColumn: 'Returns Data'.ReturnDate
+	toColumn: 'Calendar Lookup'.Date
+
+relationship c477b24c-a1ca-f626-6fc2-5d49b5b6de08
+	fromColumn: 'Returns Data'.TerritoryKey
+	toColumn: 'Territory Lookup'.SalesTerritoryKey
+

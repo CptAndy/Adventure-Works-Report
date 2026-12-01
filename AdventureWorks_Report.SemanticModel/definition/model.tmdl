@@ -1,0 +1,54 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform file from Sales Data'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform file from Sales Data\Helper queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Territory Lookup","Product Lookup","Product Categories Lookup","Product Subcategories Lookup","Customer Lookup","Calendar Lookup","Rolling Calendar","Sales Data","Sample file","Parameter","Transform Sample file","Transform file","Returns Data","Measure Table"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Territory Lookup'
+ref table 'Product Lookup'
+ref table 'Product Categories Lookup'
+ref table 'Product Subcategories Lookup'
+ref table 'Customer Lookup'
+ref table DateTableTemplate_1e411ea8-7563-4ce3-9a17-5081f1bbca24
+ref table LocalDateTable_19439daa-7b91-4f85-8015-8a7a431eba60
+ref table 'Calendar Lookup'
+ref table LocalDateTable_bcf04f43-36da-46a8-90b5-836ab9908fc7
+ref table LocalDateTable_d1743036-1a44-4b28-9e02-86404a0dddda
+ref table LocalDateTable_75b0e7d3-10f7-4ba8-948f-9808414462cc
+ref table LocalDateTable_d4688c6c-d998-410d-b28a-f48df40e84f0
+ref table 'Rolling Calendar'
+ref table LocalDateTable_2086e7f5-7806-46ce-84fe-fd2015ef24b7
+ref table LocalDateTable_43122e51-0bc0-4000-9f8a-0df312ee83c0
+ref table LocalDateTable_4d0e1fc3-45da-4aa2-bd04-39e0c5a8699a
+ref table LocalDateTable_6303ee40-c87a-4723-927f-cf3b7b540c71
+ref table 'Sales Data'
+ref table LocalDateTable_e5267ff5-4df0-46d3-8dff-335cc43fd721
+ref table 'Returns Data'
+ref table 'Measure Table'
+ref table 'Price Adjustment(%)'
+ref table 'Product Metric Selection'
+ref table 'Customer Metric Selection'
+
+ref role Europe
+ref role Pacific
+ref role 'North America'
+
+ref cultureInfo en-US
+

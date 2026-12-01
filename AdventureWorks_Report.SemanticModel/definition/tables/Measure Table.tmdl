@@ -1,0 +1,441 @@
+table 'Measure Table'
+	lineageTag: dd629ad3-c118-4f86-af29-56326877729a
+
+	measure 'Quantity Sold' =
+			
+			SUM(
+			    'Sales Data'[OrderQuantity]
+			)
+		formatString: #,0
+		lineageTag: 1dd0fd19-4515-4c84-8c0d-7efbf6de031f
+
+	measure 'Quantity Returned' =
+			
+			SUM(
+			    'Returns Data'[ReturnQuantity]
+			)
+		formatString: #,0
+		lineageTag: 6030818c-cae5-4120-84cb-142d89790b50
+
+	measure 'Average Retail Price' =
+			
+			AVERAGE(
+			    'Product Lookup'[ProductPrice])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 69545ed3-8edb-4ca1-9fcb-93c000c0a99f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Returns' =
+			
+			COUNTA(
+			    'Returns Data'[ProductKey]
+			)
+		formatString: #,0
+		lineageTag: 3fddadd7-343b-49b6-bd9b-51459e3fd003
+
+	measure 'Total Orders' =
+			
+			DISTINCTCOUNT(
+			    'Sales Data'[OrderNumber]
+			    )
+		formatString: #,0
+		lineageTag: 3e0d19d2-c9df-4a85-ad77-1d0fcbdfb101
+
+	measure 'Total Customers' =
+			
+			DISTINCTCOUNT(
+			    'Sales Data'[CustomerKey]
+			)
+		formatString: #,0
+		lineageTag: a0001348-bf02-4fe5-9c61-f899d8a408d0
+
+	measure 'Return Rate' = ```
+			
+			    DIVIDE([Quantity Returned],
+			    [Quantity Sold],
+			    "No Sales")
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c33f4393-2811-4d47-902b-95e806ca4133
+
+	measure 'Bulk Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    'Sales Data'[OrderQuantity] > 1
+			)
+		formatString: #,0
+		lineageTag: 8409d7df-5e47-4ea1-afc3-179d7eef6ef6
+
+	measure 'Weekend Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    'Calendar Lookup'[Weekend] = "Weekend"
+			)
+		formatString: #,0
+		lineageTag: fa8bb2c5-8c53-40dc-be62-26bfa3943f66
+
+	measure 'Bike Returns' =
+			
+			CALCULATE(
+			    'Measure Table'[Total Returns], 'Product Categories Lookup'[ProductCategoryKey] = 1
+			    )
+		formatString: #,0
+		lineageTag: 89386767-aa96-4ffa-acd8-efdf0cdca800
+
+	measure 'Bike Sales' =
+			
+			CALCULATE(
+			    [Quantity Sold],
+			    'Product Categories Lookup'[ProductCategoryKey] = 1
+			    )
+		formatString: #,0
+		lineageTag: e0e10809-5505-44ec-b967-e1fe07cc06d6
+
+	measure 'Bike Return Rate' = ```
+			
+			    DIVIDE([Bike Returns],
+			    [Bike Sales],
+			    "No Sales")
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cd056676-b65b-4c7f-990f-a5d146c5fb9d
+
+	measure 'All Orders' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    ALL(
+			        'Sales Data'
+			    )
+			)
+		formatString: #,0
+		lineageTag: 7be4a63a-8155-4dc5-840c-5499db8e38ce
+
+	measure '% of All Orders' = ```
+			
+			 DIVIDE([Total Orders],
+			 [All Orders]
+			 )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 16e524e7-66c1-473f-9001-c0ae31a13f82
+
+	measure 'Overall Average Price' =
+			
+			CALCULATE(
+			    [Average Retail Price],
+			    ALL(
+			        'Product Lookup'
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: e5236d22-342a-4610-aaaf-95a1e0a90d51
+
+	measure 'All Returns' =
+			
+			CALCULATE([Total Returns],
+			ALL('Returns Data')
+			)
+		formatString: #,0
+		lineageTag: d6bcd27d-4a34-46db-bb55-2b3f3368a842
+
+	measure '% of All Returns' =
+			
+			DIVIDE([Total Returns],
+			[All Returns])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 6aeccba3-725c-44bb-8079-f266c263d903
+
+	measure 'High Ticket Order' =
+			
+			CALCULATE(
+			    [Total Orders],
+			    FILTER('Product Lookup',
+			    'Product Lookup'[ProductPrice] > [Overall Average Price]
+			    )
+			)
+		formatString: #,0
+		lineageTag: e1de7b57-faf9-489b-98a2-67898812218b
+
+	measure 'Total Revenue' =
+			
+			SUMX(
+			    'Sales Data',
+			    'Sales Data'[OrderQuantity] * RELATED(
+			        'Product Lookup'[ProductPrice]
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 99fc342a-e4ea-4f87-b542-96ad1e463ae9
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Average Revenue per Customer' = ```
+			
+			DIVIDE(
+			    [Total Revenue],
+			    [Total Customers]
+			)
+			
+			```
+		formatString: \$#,0.0;(\$#,0.0);\$#,0.0
+		lineageTag: d7843749-947c-4a0f-bbf2-261b612c77fc
+
+	measure 'Total Cost' =
+			
+			SUMX(
+			    'Sales Data',
+			'Sales Data'[OrderQuantity]
+			*
+			RELATED('Product Lookup'[ProductCost])
+			
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: c6237b07-67c5-45a2-8dfa-2d2d98412439
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Profit' =
+			
+			[Total Revenue] - [Total Cost]
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 49040c9c-55c2-428d-b45f-e891b82b69d5
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YTD Revenue' = ```
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATESYTD(
+			        'Calendar Lookup'[Date]
+			    )
+			)
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: e3d9f8ee-f555-45d9-a736-4f3aa950fab8
+		dataCategory: Uncategorized
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			    -1,
+			    MONTH
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: aa83e065-2a1c-4eac-9fae-abd596ed9fe2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Revenue Target' = ```
+			
+			[Previous Month Revenue] * 1.1
+			
+			```
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ec358d3d-4e4e-4f0f-9bad-ad4d0806bb8b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '10-day Rolling Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATESINPERIOD(
+			        'Calendar Lookup'[Date],
+			        MAX(
+			            'Calendar Lookup'[Date]
+			        ),
+			        -10,
+			        DAY
+			    )
+			    )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: d87635f0-68e2-48f9-b109-fc479d6a3767
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Previous Month Returns' =
+			
+			CALCULATE(
+			    [Total Returns],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			    -1,
+			    MONTH
+			    )
+			)
+		formatString: 0
+		lineageTag: cf0eea27-519b-429d-9a6f-462059df274f
+
+	measure 'Previous Month Orders' =
+			
+			CALCULATE(CALCULATE(
+			    [Total Orders],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			    -1,
+			    MONTH
+			    )
+			))
+		formatString: 0
+		lineageTag: 33605cfc-849f-4928-a863-d594269f6262
+
+	measure 'Previous Month Profit' =
+			
+			CALCULATE(
+			    [Total Profit],
+			    DATEADD(
+			        'Calendar Lookup'[Date],
+			    -1,
+			    MONTH
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 18c66914-c51e-4c7d-9715-e48d58b87442
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Order Target' =
+			
+			[Total Orders] * 1.1
+		formatString: #,0
+		lineageTag: b002d599-b30f-478f-af0e-fd7c38a7d544
+
+	measure 'Profit Target' =
+			
+			[Total Profit] * 1.1
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: aa25a3ec-4415-49c8-9e6c-811ccc9959d6
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure '90-day Rolling Profit' =
+			
+			CALCULATE(
+			    [Total Profit],
+			    DATESINPERIOD('Calendar Lookup'[Date],
+			    MAX('Calendar Lookup'[Date]),
+			    -90,
+			    DAY
+			    )
+			)
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 5adfd16d-13d3-4cc2-8ca8-19975cf5d9dc
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Orders (Customer Detail)' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Customer Lookup'[CustomerKey]
+			    ),
+			    [Total Orders],
+			    "-"
+			)
+		lineageTag: ef5e8b8a-05d6-4980-903b-24eb1f3383e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Revenue (Customer Detail)' =
+			
+			IF(
+			    HASONEVALUE(
+			        'Customer Lookup'[CustomerKey]
+			    ),
+			    [Total Revenue],
+			    "-"
+			)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6909c986-510c-4970-b1f0-7d10d84759b0
+
+	measure 'Order Target Gap' = [Total Orders] - [Order Target]
+		lineageTag: 8f5408cb-64c0-46c2-8a9e-3e6ea929dc8f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Target Gap' = [Total Revenue] - [Revenue Target]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 56694345-d190-4f25-b66c-63abcbc5f13c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Profit Target Gap' = [Total Profit] - [Profit Target]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: af1f441f-a9c8-404f-8455-2e0a7543934c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Adjusted Price' = [Average Retail Price] * (1 + [Price Adjustment(%) Value])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e27c4208-6ff6-4f71-b884-611bd1d7361d
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Adjusted Revenue' = ```
+			
+			SUMX(
+			    'Sales Data',
+			    'Sales Data'[OrderQuantity] * [Adjusted Price]  )
+			
+			```
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 582c7a07-d7b4-44e2-bbd9-bd7b1e70e48f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Adjusted Profit' =
+			
+			[Adjusted Revenue] - [Total Cost]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 79147b60-d0e7-4e85-83d1-ceeb5e5c822b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Dynamic Line Color' =
+			
+			SWITCH(
+			SELECTEDVALUE('Product Metric Selection'[Product Metric Selection Order]),
+			0,"#333333", // Orders
+			1,"#333333", // Revenue
+			2,"#333333", // Profit
+			3, "#E53E3E", // Returns
+			4,"#333333", // Return %
+			"#808080"
+			)
+		lineageTag: 1c3377f8-0342-45f7-b6f3-3006002b55bd
+
+	measure 'Dynamic Product Line Color' = ```
+			
+			SWITCH(
+			SELECTEDVALUE('Customer Metric Selection'[Customer Metric Selection Order]),
+			0,"#808080",
+			1,"#20E2D7", 
+			"#808080"
+			)
+			```
+		lineageTag: 35bc7055-e098-4bf1-9cbe-65e20bbfe453
+
+	partition 'Measure Table' = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
