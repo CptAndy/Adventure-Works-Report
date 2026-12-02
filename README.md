@@ -3,7 +3,7 @@ Power BI analytics dashboard featuring ETL workflows, Power Query transformation
 
 ## Overview
 
-Interactive Power BI Business Intelligence dashboard built using the AdventureWorks dataset. Implements ETL workflows with Power Query (M), data cleaning and transformation, star schema data modeling, and DAX measures to analyze business KPIs, product performance, regional sales trends, and customer purchasing behavior.
+Interactive Power BI dashboard built using the AdventureWorks dataset. Implements ETL workflows with Power Query (M), data cleaning and transformation, star schema data modeling, and DAX measures to analyze business KPIs, product performance, regional sales trends, and customer purchasing behavior.
 
 
 ## Preparation
